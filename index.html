@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAL-TAYYIB - Premium Halal Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Colors - Clean Modern Design */
+        .sage-green { color: #87A96B; }
+        .dark-green { color: #5A6F4A; }
+        .bg-sage-green { background-color: #87A96B; }
+        .bg-dark-green { background-color: #5A6F4A; }
+        .bg-light-gray { background-color: #87A96B; }
+        .text-light-gray { color: #6C757D; }
+        .hover\:bg-dark-green:hover { background-color: #5A6F4A; }
+        
+        /* Button Enhancements */
+        .btn-shop-now {
+            background-color: #ffffff !important;
+            color: #87A96B !important;
+            padding: 12px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .btn-shop-now:hover {
+            background-color: #f8f9fa !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .btn-vendor {
+            border: 2px solid #ffffff !important;
+            color: #ffffff !important;
+            padding: 12px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+            transition: all 0.3s ease !important;
+            background-color: transparent !important;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Button Enhancements */
+        .btn-primary {
+            background-color: #87A96B !important;
+            color: white !important;
+            padding: 12px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5A6F4A !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .btn-secondary {
+            border: 2px solid #ffffff !important;
+            color: #ffffff !important;
+            padding: 12px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+            transition: all 0.3s ease !important;
+            background-color: transparent !important;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ffffff !important;
+            color: #87A96B !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        /* Card Styles */
+        .feature-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #E9ECEF;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light-gray">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-sage-green rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                        </div>
+                        <span class="text-xl font-bold" style="color: #87A96B !important;">HAL-TAYYIB</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-sage-green font-medium">Home</a>
+                    <a href="products.html" class="text-light-gray hover:text-sage-green transition-colors">Products</a>
+                    <a href="about.html" class="text-light-gray hover:text-sage-green transition-colors">About</a>
+                    <a href="blog.html" class="text-light-gray hover:text-sage-green transition-colors">Blog</a>
+                    <a href="vendor.html" class="text-light-gray hover:text-sage-green transition-colors">Become a Vendor</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="text-light-gray hover:text-sage-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="text-light-gray hover:text-sage-green relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Login/Register -->
+                    <button onclick="showLoginModal()" class="btn-primary">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-light-gray hover:text-sage-green">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 left-0 w-64 bg-white shadow-lg md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-sage-green font-medium">Home</a>
+                <a href="products.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-light-gray hover:text-sage-green hover:bg-gray-50">Products</a>
+                <a href="about.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-light-gray hover:text-sage-green hover:bg-gray-50">About</a>
+                <a href="blog.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-light-gray hover:text-sage-green hover:bg-gray-50">Blog</a>
+                <a href="vendor.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-light-gray hover:text-sage-green hover:bg-gray-50">Become a Vendor</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-sage-green to-dark-green text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-8">
+                    <video autoplay muted loop class="w-full max-w-4xl mx-auto rounded-lg shadow-2xl">
+                        <source src="video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-white">
+                    Discover Premium Products
+                </h1>
+                <p class="text-xl sm:text-2xl mb-8 text-green-50">
+                    100% Halal and Shop Now
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="products.html" class="btn-primary">
+                        Shop Now
+                    </a>
+                    <a href="vendor.html" class="btn-secondary">
+                        Become a Vendor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark-green mb-4">Why Choose HAL-TAYYIB</h2>
+                <p class="text-lg text-light-gray max-w-2xl mx-auto">
+                    Premium quality, certified Halal, and exceptional service
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-sage-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-green mb-4">100% Halal Certified</h3>
+                    <p class="text-light-gray">All our products are certified Halal by recognized Islamic authorities</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-sage-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-green mb-4">Premium Quality</h3>
+                    <p class="text-light-gray">Carefully selected products that meet the highest quality standards</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-sage-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 2.983A1 1 0 018.586 3H19a2 2 0 012 2v1a1 1 0 100 2h-1a1 1 0 01-1-1V7a1 1 0 00-1-1H5a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001 1v4a1 1 0 001 1h3a1 1 0 001-1h1a1 1 0 001-1V7a1 1 0 00-1-1H7a1 1 0 01-1-1V5z" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-green mb-4">Fast Delivery</h3>
+                    <p class="text-light-gray">Quick and reliable delivery to your doorstep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- Footer -->
+    <footer class="bg-dark-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col items-center space-y-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-bold text-xl text-sage-green">HAL-TAYYIB</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/profile.php?id=61588208773546" target="_blank" class="text-white hover:text-green-100 transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/haltayyib.co?igsh=MXhvOXVoN2M0anB0Zw==" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069 3.204 0 3.584.011 4.849.07 3.23.147 4.771 1.699 4.919 4.92.058 1.265.07 1.645.07 4.849z"/>
+                            <path d="M8.5 12.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm7 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:haltayyib.co@gmail.com" class="text-white hover:text-green-100 transition-colors" aria-label="Email">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="text-center text-green-100 text-sm">
+                    <p>&copy; 2026 HAL-TAYYIB. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-sage-green">Login to HAL-TAYYIB</h3>
+                <button onclick="hideLoginModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-green" placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password-input" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-green" placeholder="Enter your password">
+                        <button type="button" onclick="togglePassword()" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2 rounded border-gray-300 text-sage-green focus:ring-sage-green">
+                        <span class="text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-sage-green hover:underline">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-sage-green text-white py-2 rounded-md hover:bg-dark-green transition-colors font-medium">
+                    Login
+                </button>
+            </form>
+            
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+                
+                <div class="mt-4 space-y-3">
+                    <button onclick="handleGoogleLogin()" class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Continue with Google
+                    </button>
+                    
+                    <button onclick="handleFacebookLogin()" class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="#1877F2" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Continue with Facebook
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    Don't have an account? 
+                    <a href="#" class="text-sage-green hover:underline font-medium">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 hidden">
+        <span id="success-text">Success!</span>
+    </div>
+
+    <script>
+        function toggleSearch() {
+            showSuccess('Search feature coming soon! (Demo Mode)');
+        }
+
+        function toggleCart() {
+            showSuccess('Cart feature coming soon! (Demo Mode)');
+        }
+
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password-input');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                `;
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            const rememberMe = event.target.querySelector('input[type="checkbox"]').checked;
+            
+            showSuccess('Logging in...');
+            
+            setTimeout(() => {
+                const user = {
+                    email: email,
+                    loginTime: new Date().toISOString(),
+                    rememberMe: rememberMe
+                };
+                
+                if (rememberMe) {
+                    localStorage.setItem('user', JSON.stringify(user));
+                } else {
+                    sessionStorage.setItem('user', JSON.stringify(user));
+                }
+                
+                hideLoginModal();
+                showSuccess('Login successful! Welcome back to HAL-TAYYIB.');
+                updateLoginState(true);
+            }, 1500);
+        }
+
+        function handleGoogleLogin() {
+            showSuccess('Connecting to Google...');
+            
+            setTimeout(() => {
+                const user = {
+                    email: 'user@gmail.com',
+                    name: 'Google User',
+                    provider: 'google',
+                    loginTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('user', JSON.stringify(user));
+                hideLoginModal();
+                showSuccess('Successfully logged in with Google!');
+                updateLoginState(true);
+            }, 2000);
+        }
+
+        function handleFacebookLogin() {
+            showSuccess('Connecting to Facebook...');
+            
+            setTimeout(() => {
+                const user = {
+                    email: 'user@facebook.com',
+                    name: 'Facebook User',
+                    provider: 'facebook',
+                    loginTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('user', JSON.stringify(user));
+                hideLoginModal();
+                showSuccess('Successfully logged in with Facebook!');
+                updateLoginState(true);
+            }, 2000);
+        }
+
+        function updateLoginState(isLoggedIn) {
+            const loginButton = document.querySelector('button[onclick="showLoginModal()"]');
+            if (isLoggedIn && loginButton) {
+                const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || '{}');
+                loginButton.textContent = user.name || user.email || 'Account';
+                loginButton.onclick = () => handleLogout();
+                loginButton.classList.remove('bg-sage-green', 'text-white');
+                loginButton.classList.add('bg-gray-200', 'text-gray-700');
+            }
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('user');
+                sessionStorage.removeItem('user');
+                showSuccess('Logged out successfully');
+                
+                const loginButton = document.querySelector('button[onclick="handleLogout()"]');
+                if (loginButton) {
+                    loginButton.textContent = 'Login';
+                    loginButton.onclick = () => showLoginModal();
+                    loginButton.classList.remove('bg-gray-200', 'text-gray-700');
+                    loginButton.classList.add('bg-sage-green', 'text-white');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (user) {
+                updateLoginState(true);
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            successText.textContent = message;
+            successDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                successDiv.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

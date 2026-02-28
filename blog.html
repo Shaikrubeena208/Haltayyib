@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - HAL-TAYYIB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Colors */
+        .sage-green { color: #87A96B; }
+        .dark-green { color: #5A6F4A; }
+        .bg-sage-green { background-color: #87A96B; }
+        .bg-dark-green { background-color: #5A6F4A; }
+        .bg-cream { background-color: #FAF7F0; }
+        .text-cream { color: #FAF7F0; }
+        .hover\:bg-dark-green:hover { background-color: #5A6F4A; }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-cream">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-sage-green rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                        </div>
+                        <span class="text-xl font-bold" style="color: #87A96B !important;">HAL-TAYYIB</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage-green transition-colors">Home</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage-green transition-colors">Products</a>
+                    <a href="about.html" class="text-gray-700 hover:text-sage-green transition-colors">About</a>
+                    <a href="blog.html" class="text-sage-green font-medium">Blog</a>
+                    <a href="vendor.html" class="text-gray-700 hover:text-sage-green transition-colors">Become a Vendor</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="text-gray-700 hover:text-sage-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Cart -->
+                    <a href="products.html" class="text-gray-700 hover:text-sage-green relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </a>
+
+                    <!-- Login/Register -->
+                    <button onclick="showLoginModal()" class="bg-sage-green text-white px-4 py-2 rounded-md hover:bg-dark-green transition-colors">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-gray-700 hover:text-sage-green">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 left-0 w-64 bg-white shadow-lg md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Home</a>
+                <a href="products.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Products</a>
+                <a href="about.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">About</a>
+                <a href="blog.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-sage-green font-medium">Blog</a>
+                <a href="vendor.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Become a Vendor</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-sage-green text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Blog</h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Stay updated with our latest articles and insights
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Understanding Halal Certification</h3>
+                            <p class="text-sm">Learn about the importance of Halal certification</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>March 15, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">Understanding Halal Certification</h2>
+                        <p class="text-sage-green mb-4">
+                            Learn about the importance of Halal certification and what it means for consumers...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Organic Halal Products</h3>
+                            <p class="text-sm">Discover the benefits of organic Halal choices</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>March 10, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">The Benefits of Organic Halal Products</h2>
+                        <p class="text-sage-green mb-4">
+                            Discover why choosing organic Halal products is better for your health and the environment...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Ramadan Meal Planning</h3>
+                            <p class="text-sm">Practical tips for nutritious Ramadan meals</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>March 5, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">Ramadan Meal Planning Tips</h2>
+                        <p class="text-sage-green mb-4">
+                            Practical advice for planning nutritious and delicious meals during Ramadan...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 4 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Halal vs Tayyib</h3>
+                            <p class="text-sm">Understanding the deeper meaning</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>February 28, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">Halal vs Tayyib: Understanding the Difference</h2>
+                        <p class="text-sage-green mb-4">
+                            Explore the deeper meaning of Tayyib and how it goes beyond basic Halal requirements...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 5 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Sustainable Halal Living</h3>
+                            <p class="text-sm">Eco-friendly Halal lifestyle choices</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>February 20, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">Sustainable Halal Living</h2>
+                        <p class="text-sage-green mb-4">
+                            How to make environmentally conscious choices while maintaining Halal principles...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 6 -->
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 bg-sage-green flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold mb-2">Food Storage Guidelines</h3>
+                            <p class="text-sm">Best practices for Halal food storage</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-sage-green mb-2">
+                            <span>February 15, 2026</span>
+                            <span class="mx-2">•</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-sage-green mb-3">Halal Food Storage Guidelines</h2>
+                        <p class="text-sage-green mb-4">
+                            Best practices for storing Halal food to maintain freshness and purity...
+                        </p>
+                        <a href="#" class="text-sage-green hover:underline font-medium">Read More →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-12">
+                <button class="bg-sage-green text-white px-8 py-3 rounded-lg font-semibold hover:bg-dark-green transition-colors">
+                    Load More Articles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-dark-green mb-4">Stay Updated</h2>
+            <p class="text-gray-600 mb-8">
+                Subscribe to our newsletter for the latest articles and exclusive offers
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-green">
+                <button type="submit" class="bg-sage-green text-white px-6 py-2 rounded-md hover:bg-dark-green transition-colors">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col items-center space-y-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-bold text-xl text-sage-green">HAL-TAYYIB</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/profile.php?id=61588208773546" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/haltayyib.co?igsh=MXhvOXVoN2M0anB0Zw==" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069 3.204 0 3.584.011 4.849.07 3.23.147 4.771 1.699 4.919 4.92.058 1.265.07 1.645.07 4.849z"/>
+                            <path d="M8.5 12.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm7 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:haltayyib.co@gmail.com" class="text-white hover:text-cream transition-colors" aria-label="Email">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="text-center text-cream text-sm">
+                    <p>&copy; 2026 HAL-TAYYIB. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 hidden">
+        <span id="success-text">Success!</span>
+    </div>
+
+    <script>
+        function toggleSearch() {
+            showSuccess('Search feature coming soon! (Demo Mode)');
+        }
+
+        function showLoginModal() {
+            showSuccess('Login feature coming soon! (Demo Mode)');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            successText.textContent = message;
+            successDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                successDiv.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

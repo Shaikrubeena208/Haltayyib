@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - HAL-TAYYIB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Colors */
+        .sage-green { color: #87A96B; }
+        .dark-green { color: #5A6F4A; }
+        .bg-sage-green { background-color: #87A96B; }
+        .bg-dark-green { background-color: #5A6F4A; }
+        .bg-cream { background-color: #FAF7F0; }
+        .text-cream { color: #FAF7F0; }
+        .hover\:bg-dark-green:hover { background-color: #5A6F4A; }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-cream">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-sage-green rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                        </div>
+                        <span class="text-xl font-bold" style="color: #87A96B !important;">HAL-TAYYIB</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage-green transition-colors">Home</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage-green transition-colors">Products</a>
+                    <a href="about.html" class="text-gray-700 hover:text-sage-green transition-colors">About</a>
+                    <a href="blog.html" class="text-gray-700 hover:text-sage-green transition-colors">Blog</a>
+                    <a href="vendor.html" class="text-gray-700 hover:text-sage-green transition-colors">Become a Vendor</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="text-gray-700 hover:text-sage-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Cart -->
+                    <a href="cart.html" class="text-sage-green relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+
+                    <!-- Login/Register -->
+                    <button onclick="showLoginModal()" class="bg-sage-green text-white px-4 py-2 rounded-md hover:bg-dark-green transition-colors">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-gray-700 hover:text-sage-green">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 left-0 w-64 bg-white shadow-lg md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Home</a>
+                <a href="products.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Products</a>
+                <a href="about.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">About</a>
+                <a href="blog.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Blog</a>
+                <a href="vendor.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Become a Vendor</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-sage-green text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Shopping Cart</h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Review your selected Halal products
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-2xl font-bold text-sage-green mb-6">Your Cart Items</h2>
+                        <div id="cart-items" class="space-y-4">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                        <h2 class="text-2xl font-bold text-sage-green mb-6">Order Summary</h2>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal</span>
+                                <span id="cart-subtotal" class="font-medium">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shipping</span>
+                                <span class="font-medium">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax</span>
+                                <span class="font-medium">$0.00</span>
+                            </div>
+                            <div class="border-t pt-3">
+                                <div class="flex justify-between">
+                                    <span class="text-lg font-semibold">Total</span>
+                                    <span id="cart-total" class="text-xl font-bold text-sage-green">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button onclick="checkout()" class="w-full bg-sage-green text-white py-3 rounded-md hover:bg-dark-green transition-colors font-semibold">
+                                Buy Now
+                            </button>
+                            <button onclick="proceedToCheckout()" class="w-full bg-transparent border-2 border-sage-green text-sage-green py-3 rounded-md hover:bg-sage-green hover:text-white transition-colors font-semibold">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+
+                        <div class="mt-6 text-center">
+                            <a href="products.html" class="text-sage-green hover:underline font-medium">
+                                ← Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col items-center space-y-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-bold text-xl text-sage-green">HAL-TAYYIB</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/profile.php?id=61588208773546" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/haltayyib.co?igsh=MXhvOXVoN2M0anB0Zw==" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069 3.204 0 3.584.011 4.849.07 3.23.147 4.771 1.699 4.919 4.92.058 1.265.07 1.645.07 4.849z"/>
+                            <path d="M8.5 12.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm7 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:haltayyib.co@gmail.com" class="text-white hover:text-cream transition-colors" aria-label="Email">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="text-center text-cream text-sm">
+                    <p>&copy; 2026 HAL-TAYYIB. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-sage-green">Choose Payment Method</h3>
+                <button onclick="hidePaymentModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <!-- Razorpay Option -->
+                <div onclick="processRazorpayPayment()" class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-sage-green transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Razorpay</h4>
+                                <p class="text-sm text-gray-500">Pay with credit/debit cards, UPI, wallets</p>
+                            </div>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Cash on Delivery Option -->
+                <div onclick="processCashOnDelivery()" class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-sage-green transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Cash on Delivery</h4>
+                                <p class="text-sm text-gray-500">Pay when you receive your order</p>
+                            </div>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- PhonePe/GPay Option -->
+                <div onclick="processPhonePeGPay()" class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-sage-green transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3 5h14l1 12H4L3 5zm0 0L2 3h16l-1 2M7 18h10M9 21h6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">PhonePe/GPay</h4>
+                                <p class="text-sm text-gray-500">Pay using UPI apps</p>
+                            </div>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="border-t mt-6 pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-700">Total Amount:</span>
+                    <span id="payment-total" class="text-xl font-bold text-sage-green">$0.00</span>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button onclick="hidePaymentModal()" class="flex-1 border-2 border-gray-300 text-gray-700 py-2 rounded-md hover:bg-gray-50 transition-colors font-medium">
+                        Cancel
+                    </button>
+                    <button id="continue-payment-btn" onclick="continuePayment()" class="flex-1 bg-gray-300 text-gray-500 py-2 rounded-md cursor-not-allowed font-medium">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 hidden">
+        <span id="success-text">Success!</span>
+    </div>
+
+    <script>
+        // Sample product data (in real app, this would come from backend)
+        const products = [
+            {
+                _id: '1',
+                name: 'Hamdard Khaalis Roasted Sewiyan (400g)',
+                price: 5.49,
+                image: 'Hamdard khaalis roasted Sewiyan (400g).jpg',
+                category: 'Food & Beverages'
+            }
+        ];
+
+        // Global State
+        let cart = [];
+
+        // Initialize cart from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartFromStorage();
+            updateCartDisplay();
+        });
+
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        function saveCartToStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartCount = document.getElementById('cart-count');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <p class="text-gray-500 text-lg">Your cart is empty</p>
+                        <a href="products.html" class="text-sage-green hover:underline font-medium mt-4 inline-block">
+                            Continue Shopping
+                        </a>
+                    </div>
+                `;
+                cartTotal.textContent = '$0.00';
+                cartSubtotal.textContent = '$0.00';
+                cartCount.textContent = '0';
+                return;
+            }
+            
+            let total = 0;
+            let html = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.product.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="flex items-center space-x-4 p-4 border rounded-lg">
+                        <img src="${item.product.image}" alt="${item.product.name}" class="w-20 h-20 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-800">${item.product.name}</h3>
+                            <p class="text-gray-600">$${item.product.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity(${index}, -1)" class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                                </svg>
+                            </button>
+                            <span class="w-12 text-center font-medium">${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)" class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-sage-green">$${itemTotal.toFixed(2)}</p>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-sm">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+            cartSubtotal.textContent = `$${total.toFixed(2)}`;
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                saveCartToStorage();
+                updateCartDisplay();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCartToStorage();
+            updateCartDisplay();
+            showSuccess('Item removed from cart');
+        }
+
+        let selectedPaymentMethod = null;
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            showPaymentModal();
+        }
+
+        function showPaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            const paymentTotal = document.getElementById('payment-total');
+            const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            paymentTotal.textContent = `$${total.toFixed(2)}`;
+            modal.classList.remove('hidden');
+            // Reset selection
+            selectedPaymentMethod = null;
+            resetPaymentSelections();
+        }
+
+        function hidePaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.add('hidden');
+        }
+
+        function resetPaymentSelections() {
+            // Reset all payment option borders
+            document.querySelectorAll('#payment-modal .border-2').forEach(el => {
+                el.classList.remove('border-sage-green');
+                el.classList.add('border-gray-200');
+            });
+            // Reset radio buttons
+            document.querySelectorAll('#payment-modal .rounded-full').forEach(el => {
+                el.classList.remove('bg-sage-green');
+                el.classList.add('border-gray-300');
+                el.innerHTML = '';
+            });
+            // Disable continue button
+            const continueBtn = document.getElementById('continue-payment-btn');
+            continueBtn.classList.remove('bg-sage-green', 'text-white');
+            continueBtn.classList.add('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+            continueBtn.disabled = true;
+        }
+
+        function selectPaymentMethod(method, element) {
+            selectedPaymentMethod = method;
+            
+            // Reset all selections
+            resetPaymentSelections();
+            
+            // Highlight selected option
+            element.querySelector('.border-2').classList.remove('border-gray-200');
+            element.querySelector('.border-2').classList.add('border-sage-green');
+            
+            // Add radio button selection
+            const radioBtn = element.querySelector('.rounded-full');
+            radioBtn.classList.remove('border-gray-300');
+            radioBtn.classList.add('bg-sage-green');
+            radioBtn.innerHTML = '<svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>';
+            
+            // Enable continue button
+            const continueBtn = document.getElementById('continue-payment-btn');
+            continueBtn.classList.remove('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+            continueBtn.classList.add('bg-sage-green', 'text-white');
+            continueBtn.disabled = false;
+        }
+
+        function processRazorpayPayment() {
+            const element = document.querySelector('[onclick="processRazorpayPayment()"]').parentElement.parentElement;
+            selectPaymentMethod('Razorpay', element);
+        }
+
+        function processCashOnDelivery() {
+            const element = document.querySelector('[onclick="processCashOnDelivery()"]').parentElement.parentElement;
+            selectPaymentMethod('Cash on Delivery', element);
+        }
+
+        function processPhonePeGPay() {
+            const element = document.querySelector('[onclick="processPhonePeGPay()"]').parentElement.parentElement;
+            selectPaymentMethod('PhonePe/GPay', element);
+        }
+
+        function continuePayment() {
+            if (!selectedPaymentMethod) {
+                return;
+            }
+            
+            if (selectedPaymentMethod === 'Razorpay') {
+                // Simulate Razorpay payment flow
+                showSuccess('Redirecting to Razorpay...');
+                setTimeout(() => {
+                    createOrder('Razorpay');
+                }, 2000);
+            } else {
+                // Directly create order for other payment methods
+                createOrder(selectedPaymentMethod);
+            }
+        }
+
+        function createOrder(paymentMethod) {
+            const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            const order = {
+                id: 'ORD' + Date.now(),
+                items: cart.map(item => ({
+                    name: item.product.name,
+                    price: item.product.price,
+                    quantity: item.quantity,
+                    total: item.product.price * item.quantity
+                })),
+                total: total,
+                paymentMethod: paymentMethod,
+                date: new Date().toISOString(),
+                status: 'confirmed'
+            };
+
+            // Save order to localStorage (in real app, this would go to backend)
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Clear cart
+            cart = [];
+            saveCartToStorage();
+            updateCartDisplay();
+            hidePaymentModal();
+
+            // Show success message
+            showSuccess(`Order placed successfully! Order ID: ${order.id}. Payment method: ${paymentMethod}. (Demo Mode)`);
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            showSuccess('Redirecting to checkout... (Demo Mode)');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            successText.textContent = message;
+            successDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                successDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        function toggleSearch() {
+            showSuccess('Search feature coming soon! (Demo Mode)');
+        }
+
+        function showLoginModal() {
+            showSuccess('Login feature coming soon! (Demo Mode)');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

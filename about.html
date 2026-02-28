@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - HAL-TAYYIB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Colors */
+        .sage-green { color: #87A96B; }
+        .dark-green { color: #5A6F4A; }
+        .bg-sage-green { background-color: #87A96B; }
+        .bg-dark-green { background-color: #5A6F4A; }
+        .bg-cream { background-color: #FAF7F0; }
+        .text-cream { color: #FAF7F0; }
+        .hover\:bg-dark-green:hover { background-color: #5A6F4A; }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-cream">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-sage-green rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                        </div>
+                        <span class="text-xl font-bold" style="color: #87A96B !important;">HAL-TAYYIB</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage-green transition-colors">Home</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage-green transition-colors">Products</a>
+                    <a href="about.html" class="text-sage-green font-medium">About</a>
+                    <a href="blog.html" class="text-gray-700 hover:text-sage-green transition-colors">Blog</a>
+                    <a href="vendor.html" class="text-gray-700 hover:text-sage-green transition-colors">Become a Vendor</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="text-gray-700 hover:text-sage-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Cart -->
+                    <a href="products.html" class="text-gray-700 hover:text-sage-green relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </a>
+
+                    <!-- Login/Register -->
+                    <button onclick="showLoginModal()" class="bg-sage-green text-white px-4 py-2 rounded-md hover:bg-dark-green transition-colors">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-gray-700 hover:text-sage-green">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 left-0 w-64 bg-white shadow-lg md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Home</a>
+                <a href="products.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Products</a>
+                <a href="about.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-sage-green font-medium">About</a>
+                <a href="blog.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Blog</a>
+                <a href="vendor.html" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-gray-700 hover:text-sage-green hover:bg-gray-50">Become a Vendor</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-sage-green py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">About HAL TAYYIB</h1>
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                    The Journey of Pure Quality - 100% Halal, 100% Islamic-Owned, Zero Compromise
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-green mb-8 text-center">
+                    Our Story
+                </h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            HAL TAYYIB was born from a simple yet profound realization: in a world full of choices, 
+                            finding truly Halal and Tayyib products shouldn't be a compromise. Our journey began when 
+                            our founder, after years of searching for authentic Halal products, decided to create a 
+                            platform that would make this search easier for every Muslim family.
+                        </p>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            We believe that Halal is not just about certification – it's about purity, ethics, and 
+                            the entire journey from source to your home. Tayyib goes beyond Halal, encompassing 
+                            everything that is good, pure, and wholesome.
+                        </p>
+                    </div>
+                    <div class="bg-sage-green/10 rounded-lg p-8">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-sage-green rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden">
+                                <img 
+                                    src="logo.png" 
+                                    alt="HAL-TAYYIB Logo" 
+                                    class="w-full h-full object-contain"
+                                />
+                            </div>
+                            <h3 class="text-2xl font-bold text-sage-green mb-2">Founded 2026</h3>
+                            <p class="text-sage-green">Serving the Ummah with Purity and Trust</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="w-16 h-16 bg-sage-green/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-sage-green mb-4">Our Mission</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        To provide 100% Halal and Tayyib verified products that Muslims can trust without 
+                        hesitation. We are committed to transparency, quality, and ethical sourcing in every 
+                        product we offer, ensuring peace of mind for every family.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-sage-green mb-4">Our Vision</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        To become the most trusted Halal e-commerce platform globally, where every Muslim 
+                        family can shop with confidence, knowing that every product meets the highest standards 
+                        of Halal and Tayyib quality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Core Values Section -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-green mb-4">Our Core Values</h2>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                    The principles that guide everything we do
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-3">100% Halal Certified</h3>
+                    <p class="text-gray-700">
+                        Every product is verified by recognized Halal certification bodies
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-3">Islamic-Owned</h3>
+                    <p class="text-gray-700">
+                        Owned and operated by Muslims who understand your needs
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-3">Zero Compromise</h3>
+                    <p class="text-gray-700">
+                        We never compromise on quality, purity, or Halal standards
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-green mb-4">Meet Our Team</h2>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                    Dedicated Muslims committed to serving the community
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="w-24 h-24 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">CEO</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-2">Founder & CEO</h3>
+                    <p class="text-gray-700 mb-4">Visionary leader with 15+ years in Halal industry</p>
+                    <p class="text-gray-500 text-sm">"Quality is not an act, it's a habit"</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="w-24 h-24 bg-yellow-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">CTO</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-2">Chief Technology Officer</h3>
+                    <p class="text-gray-700 mb-4">Tech expert ensuring secure and seamless shopping</p>
+                    <p class="text-gray-500 text-sm">"Innovation in service of the Ummah"</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="w-24 h-24 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">COO</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-sage-green mb-2">Chief Operations Officer</h3>
+                    <p class="text-gray-700 mb-4">Ensuring excellence in every operation</p>
+                    <p class="text-gray-500 text-sm">"Excellence is in the details"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-sage-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Join Our Journey</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Be part of a community that values purity, quality, and trust in every purchase
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="products.html" class="inline-block bg-transparent border-2 border-white text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-white hover:text-sage-green transition-colors">
+                    Shop Now
+                </a>
+                <a href="vendor.html" class="inline-block bg-transparent border-2 border-white text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-white hover:text-sage-green transition-colors">
+                    Become a Vendor
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-dark-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col items-center space-y-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="logo.png" alt="HAL-TAYYIB Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-bold text-xl text-sage-green">HAL-TAYYIB</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/profile.php?id=61588208773546" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/haltayyib.co?igsh=MXhvOXVoN2M0anB0Zw==" target="_blank" class="text-white hover:text-cream transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069 3.204 0 3.584.011 4.849.07 3.23.147 4.771 1.699 4.919 4.92.058 1.265.07 1.645.07 4.849z"/>
+                            <path d="M8.5 12.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm7 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:haltayyib.co@gmail.com" class="text-white hover:text-cream transition-colors" aria-label="Email">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="text-center text-cream text-sm">
+                    <p>&copy; 2026 HAL-TAYYIB. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-sage-green">Login to HAL-TAYYIB</h3>
+                <button onclick="hideLoginModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-green" placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password-input" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sage-green" placeholder="Enter your password">
+                        <button type="button" onclick="togglePassword()" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2 rounded border-gray-300 text-sage-green focus:ring-sage-green">
+                        <span class="text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-sage-green hover:underline">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-sage-green text-white py-2 rounded-md hover:bg-dark-green transition-colors font-medium">
+                    Login
+                </button>
+            </form>
+            
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+                
+                <div class="mt-4 space-y-3">
+                    <button onclick="handleGoogleLogin()" class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Continue with Google
+                    </button>
+                    
+                    <button onclick="handleFacebookLogin()" class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="#1877F2" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Continue with Facebook
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    Don't have an account? 
+                    <a href="#" class="text-sage-green hover:underline font-medium">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 hidden">
+        <span id="success-text">Success!</span>
+    </div>
+
+    <script>
+        function toggleSearch() {
+            showSuccess('Search feature coming soon! (Demo Mode)');
+        }
+
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password-input');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                `;
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            const rememberMe = event.target.querySelector('input[type="checkbox"]').checked;
+            
+            // Simulate login process
+            showSuccess('Logging in...');
+            
+            setTimeout(() => {
+                // Store user session (in real app, this would be handled by backend)
+                const user = {
+                    email: email,
+                    loginTime: new Date().toISOString(),
+                    rememberMe: rememberMe
+                };
+                
+                if (rememberMe) {
+                    localStorage.setItem('user', JSON.stringify(user));
+                } else {
+                    sessionStorage.setItem('user', JSON.stringify(user));
+                }
+                
+                hideLoginModal();
+                showSuccess('Login successful! Welcome back to HAL-TAYYIB.');
+                
+                // Update UI to show logged in state
+                updateLoginState(true);
+            }, 1500);
+        }
+
+        function handleGoogleLogin() {
+            showSuccess('Connecting to Google...');
+            
+            setTimeout(() => {
+                // Simulate Google OAuth login
+                const user = {
+                    email: 'user@gmail.com',
+                    name: 'Google User',
+                    provider: 'google',
+                    loginTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('user', JSON.stringify(user));
+                hideLoginModal();
+                showSuccess('Successfully logged in with Google!');
+                updateLoginState(true);
+            }, 2000);
+        }
+
+        function handleFacebookLogin() {
+            showSuccess('Connecting to Facebook...');
+            
+            setTimeout(() => {
+                // Simulate Facebook OAuth login
+                const user = {
+                    email: 'user@facebook.com',
+                    name: 'Facebook User',
+                    provider: 'facebook',
+                    loginTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('user', JSON.stringify(user));
+                hideLoginModal();
+                showSuccess('Successfully logged in with Facebook!');
+                updateLoginState(true);
+            }, 2000);
+        }
+
+        function updateLoginState(isLoggedIn) {
+            const loginButton = document.querySelector('button[onclick="showLoginModal()"]');
+            if (isLoggedIn && loginButton) {
+                const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || '{}');
+                loginButton.textContent = user.name || user.email || 'Account';
+                loginButton.onclick = () => handleLogout();
+                loginButton.classList.remove('bg-sage-green', 'text-white');
+                loginButton.classList.add('bg-gray-200', 'text-gray-700');
+            }
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('user');
+                sessionStorage.removeItem('user');
+                showSuccess('Logged out successfully');
+                
+                // Reset login button
+                const loginButton = document.querySelector('button[onclick="handleLogout()"]');
+                if (loginButton) {
+                    loginButton.textContent = 'Login';
+                    loginButton.onclick = () => showLoginModal();
+                    loginButton.classList.remove('bg-gray-200', 'text-gray-700');
+                    loginButton.classList.add('bg-sage-green', 'text-white');
+                }
+            }
+        }
+
+        // Check login state on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (user) {
+                updateLoginState(true);
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            successText.textContent = message;
+            successDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                successDiv.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
